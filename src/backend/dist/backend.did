@@ -1,0 +1,179 @@
+type WorkOrderStatus = 
+ variant {
+   cancelled;
+   completed;
+   inProgress;
+   pending;
+ };
+type WorkOrderId = nat;
+type WorkOrder = 
+ record {
+   assetId: opt AssetId;
+   assignedTechnicianId: opt principal;
+   category: ServiceCategory;
+   completionNotes: opt text;
+   createdAt: Timestamp;
+   description: text;
+   dueDate: opt Timestamp;
+   id: WorkOrderId;
+   location: text;
+   photoUrls: vec text;
+   priority: Priority;
+   serviceType: ServiceType;
+   status: WorkOrderStatus;
+   title: text;
+   updatedAt: Timestamp;
+ };
+type UserRole__1 = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserRole = 
+ variant {
+   admin;
+   requester;
+   supervisor;
+   technician;
+ };
+type UserProfile = 
+ record {
+   assignedWorkOrderIds: vec WorkOrderId;
+   id: principal;
+   name: text;
+   role: UserRole;
+ };
+type UpdateWorkOrderInput = 
+ record {
+   assetId: opt AssetId;
+   assignedTechnicianId: opt principal;
+   category: opt ServiceCategory;
+   completionNotes: opt text;
+   description: opt text;
+   dueDate: opt Timestamp;
+   id: WorkOrderId;
+   location: opt text;
+   photoUrls: opt vec text;
+   priority: opt Priority;
+   serviceType: opt ServiceType;
+   status: opt WorkOrderStatus;
+   title: opt text;
+ };
+type UpdateAssetInput = 
+ record {
+   assetCode: opt text;
+   category: opt ServiceCategory;
+   id: AssetId;
+   location: opt text;
+   name: opt text;
+ };
+type Timestamp = int;
+type ServiceType = 
+ variant {
+   hard;
+   soft;
+ };
+type ServiceRecord = 
+ record {
+   date: Timestamp;
+   notes: text;
+   technicianId: principal;
+   workOrderId: WorkOrderId;
+ };
+type ServiceCategory = 
+ variant {
+   catering;
+   cleaning;
+   electrical;
+   fireSafety;
+   grounds;
+   hvac;
+   plumbing;
+   security;
+ };
+type Priority = 
+ variant {
+   high;
+   low;
+   medium;
+   urgent;
+ };
+type MessageId = nat;
+type Message = 
+ record {
+   content: text;
+   id: MessageId;
+   senderId: principal;
+   senderName: text;
+   timestamp: Timestamp;
+   workOrderId: WorkOrderId;
+ };
+type CreateWorkOrderInput = 
+ record {
+   assetId: opt AssetId;
+   category: ServiceCategory;
+   description: text;
+   dueDate: opt Timestamp;
+   location: text;
+   photoUrls: vec text;
+   priority: Priority;
+   serviceType: ServiceType;
+   title: text;
+ };
+type CreateMessageInput = 
+ record {
+   content: text;
+   workOrderId: WorkOrderId;
+ };
+type CreateAssetInput = 
+ record {
+   assetCode: text;
+   category: ServiceCategory;
+   location: text;
+   name: text;
+ };
+type AssetId = nat;
+type Asset = 
+ record {
+   assetCode: text;
+   category: ServiceCategory;
+   id: AssetId;
+   lastServiceDate: opt Timestamp;
+   location: text;
+   name: text;
+   serviceHistory: vec ServiceRecord;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addServiceRecord: (assetId: AssetId, "record": ServiceRecord) ->
+   (opt Asset);
+  assignCallerUserRole: (user: principal, role: UserRole__1) -> ();
+  createAsset: (input: CreateAssetInput) -> (Asset);
+  createMessage: (input: CreateMessageInput) -> (Message);
+  createWorkOrder: (input: CreateWorkOrderInput) -> (WorkOrder);
+  deleteAsset: (id: AssetId) -> (bool);
+  deleteMessage: (id: MessageId) -> (bool);
+  deleteWorkOrder: (id: WorkOrderId) -> (bool);
+  getAsset: (id: AssetId) -> (opt Asset) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole__1) query;
+  getUserProfile: (userId: principal) -> (opt UserProfile) query;
+  getWorkOrder: (id: WorkOrderId) -> (opt WorkOrder) query;
+  isCallerAdmin: () -> (bool) query;
+  listAssets: () -> (vec Asset) query;
+  listAssetsByCategory: (category: ServiceCategory) -> (vec Asset) query;
+  listAssetsByLocation: (location: text) -> (vec Asset) query;
+  listMessagesByWorkOrder: (workOrderId: WorkOrderId) -> (vec Message) query;
+  listUserProfiles: () -> (vec UserProfile) query;
+  listWorkOrders: () -> (vec WorkOrder) query;
+  listWorkOrdersByPriority: (priority: Priority) -> (vec WorkOrder) query;
+  listWorkOrdersByServiceType: (serviceType: ServiceType) ->
+   (vec WorkOrder) query;
+  listWorkOrdersByStatus: (status: WorkOrderStatus) -> (vec WorkOrder) query;
+  listWorkOrdersByTechnician: (technicianId: principal) ->
+   (vec WorkOrder) query;
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  updateAsset: (input: UpdateAssetInput) -> (opt Asset);
+  updateWorkOrder: (input: UpdateWorkOrderInput) -> (opt WorkOrder);
+}

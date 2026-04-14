@@ -1,0 +1,24 @@
+{
+  "overview": "A cross-platform facility management app for field technicians to manage hard and soft service work orders. Features work order tracking, asset QR scanning, photo documentation, team messaging, and offline sync.",
+  "features": [
+    "Work order management with priority and status tracking",
+    "Hard and soft service categorization",
+    "QR code asset scanning and lookup",
+    "Photo capture and documentation per work order",
+    "Team messaging between technicians and dispatch",
+    "Offline mode with auto-sync on reconnect",
+    "Home dashboard with today's tasks and overdue alerts",
+    "Bottom navigation optimized for mobile field use",
+    "Authentication via Internet Identity"
+  ],
+  "category": "productivity",
+  "tags": [
+    "facility-management",
+    "work-orders",
+    "field-service",
+    "mobile",
+    "maintenance",
+    "asset-tracking"
+  ],
+  "last_updated": "2026-04-13T20:26:45.417Z"
+}

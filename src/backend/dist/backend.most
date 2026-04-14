@@ -1,0 +1,120 @@
+// Version: 1.0.0
+type AssetId__131908388 = Nat;
+type AssetId__138880388 = AssetId__131908388;
+type Asset__335285136 =
+  {
+    assetCode : Text;
+    category : ServiceCategory__315738751;
+    id : AssetId__138880388;
+    lastServiceDate : ?Timestamp__997539149;
+    location : Text;
+    name : Text;
+    serviceHistory : [ServiceRecord__164737568]
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MessageId__291319400 = Nat;
+type MessageId__551158185 = MessageId__291319400;
+type Message__675379806 =
+  {
+    content : Text;
+    id : MessageId__551158185;
+    senderId : Principal;
+    senderName : Text;
+    timestamp : Timestamp__997539149;
+    workOrderId : WorkOrderId__139616457
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Priority__226063291 = {#high; #low; #medium; #urgent};
+type ServiceCategory__315738751 =
+  {
+    #catering;
+    #cleaning;
+    #electrical;
+    #fireSafety;
+    #grounds;
+    #hvac;
+    #plumbing;
+    #security
+  };
+type ServiceRecord__164737568 =
+  {
+    date : Timestamp__997539149;
+    notes : Text;
+    technicianId : Principal;
+    workOrderId : WorkOrderId__139616457
+  };
+type ServiceType__188348145 = {#hard; #soft};
+type Timestamp__301639476 = Int;
+type Timestamp__997539149 = Timestamp__301639476;
+type UserProfile__602473135 =
+  {
+    assignedWorkOrderIds : [WorkOrderId__139616457];
+    id : Principal;
+    name : Text;
+    role : UserRole__366660268
+  };
+type UserRole__1054455867 = {#admin; #guest; #user};
+type UserRole__366660268 = {#admin; #requester; #supervisor; #technician};
+type WorkOrderId__1064756234 = Nat;
+type WorkOrderId__139616457 = WorkOrderId__1064756234;
+type WorkOrderStatus__113922998 =
+  {#cancelled; #completed; #inProgress; #pending};
+type WorkOrder__742887674 =
+  {
+    assetId : ?AssetId__138880388;
+    assignedTechnicianId : ?Principal;
+    category : ServiceCategory__315738751;
+    completionNotes : ?Text;
+    createdAt : Timestamp__997539149;
+    description : Text;
+    dueDate : ?Timestamp__997539149;
+    id : WorkOrderId__139616457;
+    location : Text;
+    photoUrls : [Text];
+    priority : Priority__226063291;
+    serviceType : ServiceType__188348145;
+    status : WorkOrderStatus__113922998;
+    title : Text;
+    updatedAt : Timestamp__997539149
+  };
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable assets :
+    {
+      var root : Node__46230540<AssetId__138880388, Asset__335285136>;
+      var size : Nat__490723111
+    };
+  stable messages :
+    {
+      var root : Node__46230540<MessageId__551158185, Message__675379806>;
+      var size : Nat__490723111
+    };
+  stable nextAssetId : {var value : Nat};
+  stable nextMessageId : {var value : Nat};
+  stable nextWorkOrderId : {var value : Nat};
+  stable userProfiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__602473135>;
+      var size : Nat__490723111
+    };
+  stable workOrders :
+    {
+      var root : Node__46230540<WorkOrderId__139616457, WorkOrder__742887674>;
+      var size : Nat__490723111
+    }
+};

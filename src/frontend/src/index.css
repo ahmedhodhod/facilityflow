@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "Plus Jakarta Sans";
+    --font-mono: "JetBrains Mono";
+    --radius: 0.25rem;
+
+    --background: 0.98 0 0;
+    --foreground: 0.15 0 0;
+    --card: 1.0 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.42 0.18 260;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.75 0.18 260;
+    --secondary-foreground: 0.15 0 0;
+    --muted: 0.92 0 0;
+    --muted-foreground: 0.5 0 0;
+
+    --accent: 0.65 0.22 40;
+    --accent-foreground: 0.15 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0 0;
+    --input: 0.95 0 0;
+    --ring: 0.42 0.18 260;
+
+    --chart-1: 0.42 0.18 260;
+    --chart-2: 0.65 0.22 40;
+    --chart-3: 0.55 0.22 25;
+    --chart-4: 0.52 0.16 320;
+    --chart-5: 0.45 0.14 285;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.42 0.18 260;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.75 0.18 260;
+    --sidebar-accent-foreground: 0.15 0 0;
+    --sidebar-border: 0.88 0 0;
+    --sidebar-ring: 0.42 0.18 260;
+  }
+
+  .dark {
+    --background: 0.11 0 0;
+    --foreground: 0.92 0 0;
+    --card: 0.155 0 0;
+    --card-foreground: 0.92 0 0;
+    --popover: 0.19 0 0;
+    --popover-foreground: 0.92 0 0;
+
+    --primary: 0.65 0.22 260;
+    --primary-foreground: 0.11 0 0;
+
+    --secondary: 0.35 0.15 260;
+    --secondary-foreground: 0.88 0 0;
+    --muted: 0.22 0 0;
+    --muted-foreground: 0.55 0 0;
+
+    --accent: 0.65 0.22 40;
+    --accent-foreground: 0.11 0 0;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.11 0 0;
+
+    --border: 0.25 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.65 0.22 260;
+
+    --chart-1: 0.65 0.22 260;
+    --chart-2: 0.65 0.22 40;
+    --chart-3: 0.65 0.19 22;
+    --chart-4: 0.62 0.18 320;
+    --chart-5: 0.58 0.16 285;
+
+    --sidebar: 0.155 0 0;
+    --sidebar-foreground: 0.92 0 0;
+    --sidebar-primary: 0.65 0.22 260;
+    --sidebar-primary-foreground: 0.11 0 0;
+    --sidebar-accent: 0.35 0.15 260;
+    --sidebar-accent-foreground: 0.88 0 0;
+    --sidebar-border: 0.25 0 0;
+    --sidebar-ring: 0.65 0.22 260;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .touch-lg {
+    @apply p-4 min-h-14;
+  }
+
+  .priority-bar {
+    @apply w-1 h-full;
+  }
+
+  .field-text {
+    @apply text-sm font-body text-foreground;
+  }
+
+  .field-label {
+    @apply text-xs font-display font-semibold text-muted-foreground uppercase tracking-wider;
+  }
+
+  .card-elevated {
+    @apply bg-card border border-border shadow-md;
+  }
+
+  .btn-primary-field {
+    @apply bg-primary text-primary-foreground font-display font-semibold px-4 py-3 rounded-sm touch-lg transition-smooth;
+  }
+
+  .status-badge {
+    @apply inline-block px-2 py-1 text-xs font-display font-semibold rounded-sm;
+  }
+
+  .service-badge-hard {
+    @apply bg-destructive/10 text-destructive border border-destructive/20;
+  }
+
+  .service-badge-soft {
+    @apply bg-secondary/10 text-secondary border border-secondary/20;
+  }
+}
